@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #100e0c;
+  --color-surface: #1c1814;
+  --color-fg: #f6f1e8;
+  --color-muted: #a89a8c;
+  --color-accent: #e4a15a;
+  --color-accent-ink: #2a1608;
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --radius: 1rem;
+}
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+    overflow: hidden;
+    background: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--color-accent) 42%, transparent);
+    color: var(--color-fg);
+  }
+}
+
+.safe-top {
+  padding-top: max(0.75rem, env(safe-area-inset-top));
+}
+
+.dock-pad {
+  padding-bottom: max(0.85rem, env(safe-area-inset-bottom));
+}
+
+.mirror-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 2.75rem;
+  background: transparent;
+  cursor: pointer;
+}
+
+.mirror-range:focus {
+  outline: none;
+}
+
+.mirror-range:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.mirror-range::-webkit-slider-runnable-track {
+  height: 0.35rem;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--color-fg) 16%, transparent);
+}
+
+.mirror-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  margin-top: -0.45rem;
+  height: 1.25rem;
+  width: 1.25rem;
+  border-radius: 999px;
+  background: var(--color-accent);
+  border: 2px solid var(--color-bg);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--color-accent) 40%, transparent);
+}
+
+.mirror-range::-moz-range-track {
+  height: 0.35rem;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--color-fg) 16%, transparent);
+}
+
+.mirror-range::-moz-range-thumb {
+  height: 1.25rem;
+  width: 1.25rem;
+  border-radius: 999px;
+  background: var(--color-accent);
+  border: 2px solid var(--color-bg);
+}
+
+.swatch-prism {
+  background: linear-gradient(90deg, #ff5d73, #ffd166, #3ecfb2, #6aa4ff, #d56bff);
+}
+
+.swatch-ember {
+  background: linear-gradient(90deg, #8a1c12, #ff6a2a, #ffc46b);
+}
+
+.swatch-tide {
+  background: linear-gradient(90deg, #0b6e78, #3ec6d6, #d7fff8);
+}
+
+.swatch-nocturne {
+  background: linear-gradient(90deg, #2a2150, #9b7bff, #f2f0ff);
+}
+
+.swatch-blossom {
+  background: linear-gradient(90deg, #6e2348, #ff7aa2, #ffe4ee);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-colors {
+    transition: none;
+  }
+}
